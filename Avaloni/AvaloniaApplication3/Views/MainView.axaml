@@ -1,0 +1,36 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:AvaloniaApplication3.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="320" d:DesignHeight="550"
+             x:Class="AvaloniaApplication3.Views.MainView"
+             x:DataType="vm:MainViewModel">
+  <Design.DataContext>
+    <!-- This only sets the DataContext for the previewer in an IDE,
+         to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+    <vm:MainViewModel />
+  </Design.DataContext>
+	<Grid Background="RosyBrown">
+
+		<Grid.Background>
+			<ImageBrush Source="{Binding TestImage}"/>
+		</Grid.Background>
+		<Image Source="{Binding Smeshariki}"/>
+		<Canvas Margin="170 165 0 0">
+			<Image Width="140" Source="/Assets/Cloud.png"/>
+			<TextBlock Foreground="Black" x:Name="PlaybackStatus" Text="{Binding text}" TextWrapping="Wrap" TextAlignment="Center" Width="110" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="16 27 0 0"/>
+		</Canvas>
+		<Button IsVisible="{Binding DontEven}" Foreground="Black" Command="{Binding odd}" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="10" Content="Нечётное" Width="150" Height="130" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" >
+			<Button.Background>
+				<ImageBrush Source="/Assets/cloud-clipart-lg.png"></ImageBrush>
+			</Button.Background>
+		</Button>
+		<Button IsVisible="{Binding EvenNum}" Command="{Binding even}" Foreground="Black" Content="Чётное" VerticalAlignment="Top" Margin="10" Width="150" Height="130" VerticalContentAlignment="Center" HorizontalContentAlignment="Center">
+			<Button.Background>
+				<ImageBrush Source="/Assets/cloud-clipart-lg.png"></ImageBrush>
+			</Button.Background>
+		</Button>
+		<Button  Content="{Binding TextButton}" Background="Green" VerticalAlignment="Bottom" HorizontalAlignment="Center" Command="{Binding StartGame}" Margin="0 0 0 90" />
+	</Grid>
+</UserControl>

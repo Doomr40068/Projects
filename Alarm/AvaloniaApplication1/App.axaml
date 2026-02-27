@@ -1,0 +1,34 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AvaloniaApplication1.App"
+			 xmlns:view="clr-namespace:AvaloniaApplication1.Views;assembly=AvaloniaApplication1"
+             RequestedThemeVariant="Default">
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+
+	<TrayIcon.Icons>
+		<TrayIcons>
+			<TrayIcon Icon="/Assets/pngegg.png"
+					  ToolTipText="Alarm">
+				<TrayIcon.Menu>
+					<NativeMenu>
+						<NativeMenuItem Header="Settings">
+							
+							<NativeMenu>
+								<NativeMenuItem Command="{Binding Alaram1}" Header="06:45"/>
+								<NativeMenuItem Command="{Binding Alaram2}" Header="07:00"/>
+								<NativeMenuItemSeparator />
+								<NativeMenuItem Command="{Binding Alaram3}" Header="10:00"/>
+							</NativeMenu>
+						</NativeMenuItem>
+					</NativeMenu>
+				</TrayIcon.Menu>
+			</TrayIcon>
+		</TrayIcons>
+	</TrayIcon.Icons>
+	
+	
+    <Application.Styles>
+        <FluentTheme />
+    </Application.Styles>
+</Application>

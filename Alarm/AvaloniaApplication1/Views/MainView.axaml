@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:AvaloniaApplication1.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="400"
+             x:Class="AvaloniaApplication1.Views.MainView"
+             x:DataType="vm:MainViewModel">
+  <Design.DataContext>
+    <!-- This only sets the DataContext for the previewer in an IDE,
+         to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+    <vm:MainViewModel />
+  </Design.DataContext>
+
+	<Grid>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition/>
+			<ColumnDefinition/>
+			<ColumnDefinition/>
+		</Grid.ColumnDefinitions>
+		<Grid.RowDefinitions>
+			<RowDefinition/>
+			<RowDefinition/>
+			<RowDefinition/>
+			<RowDefinition/>
+			<RowDefinition/>
+		</Grid.RowDefinitions>
+		<ComboBox Grid.Column="0" Margin="0 20 0 0" Background="#9932CC" Foreground="White"  Width="170" HorizontalAlignment="Center" Height="40" FontSize="20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+			<ComboBoxItem Content="Выключить"/>
+			<ComboBoxItem Content="Включить"/>
+		</ComboBox>
+		<TimePicker   SelectedTime="{Binding TimePickerHour}" Grid.Column="1" Width="245"/>
+		<Button Grid.Column="2" Background="#9932CC" Foreground="White"  Width="140" HorizontalAlignment="Center" Height="40" FontSize="20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Command="{Binding Exit}" Content="Close"/>
+
+		<StackPanel Margin="20 0 0 0 " VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Row="1" Grid.RowSpan="2" Grid.Column="0"  Orientation="Horizontal">
+			<TextBlock Opacity="130" Text="{Binding Hours}" Foreground="#9932CC" FontSize="150"/>
+		</StackPanel>
+		<StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Row="1" Grid.RowSpan="2" Orientation="Horizontal" Grid.Column="1" >
+			<TextBlock Opacity="130" Text="{Binding Minutes} " Foreground="#9932CC" FontSize="156"/>
+		</StackPanel>
+		<StackPanel Margin=" 0 0 20 0" VerticalAlignment="Center" HorizontalAlignment="Right" Grid.Row="1" Grid.RowSpan="2" Orientation="Horizontal" Grid.Column="2">
+			<TextBlock  Opacity="130" Text="{Binding Seconds}" Foreground="#9932CC" FontSize="156"/>
+		</StackPanel>
+		<TextBlock Text="Hours" Foreground="#9932CC" FontSize="25" Grid.Column="0" HorizontalAlignment="Center" Grid.Row="3"  FontWeight="Bold" Margin="0 20 0 0" />
+		<TextBlock Text="Minutes" Foreground="#9932CC" FontSize="25" Grid.Column="1" HorizontalAlignment="Center" Grid.Row="3"  FontWeight="Bold" Margin="0 20 0 0" />
+		<TextBlock Text="Seconds" Foreground="#9932CC" FontSize="25" Grid.Column="2" HorizontalAlignment="Center" Grid.Row="3"  FontWeight="Bold" Margin="0 20 0 0" />
+		<Button Grid.Column="0" Grid.Row="4" Background="#9932CC" Foreground="White"  Width="140" HorizontalAlignment="Center" Height="40" FontSize="20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="Start"/>
+
+
+		<Button Grid.Column="2" Grid.Row="4" Background="#9932CC" Foreground="White"  Width="140" HorizontalAlignment="Center" Height="40" FontSize="20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Content="back"/>
+	</Grid>
+ 
+</UserControl>

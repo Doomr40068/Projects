@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="AvaloniaApplication3.Android/AvaloniaApplication3.Android.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="AvaloniaApplication3.Desktop/AvaloniaApplication3.Desktop.csproj" />
+  <Project Path="AvaloniaApplication3/AvaloniaApplication3.csproj" />
+</Solution>
